@@ -1,0 +1,76 @@
+{
+  "users": [
+    {
+      "id": "381918d6bbbf",
+      "username": "admin",
+      "password": {
+        "salt": "83b7120465cb60baeadf72dd7bfc54b9",
+        "hash": "5fc41fd1f01253952687e65d6dd519fd214fcbfb77b82d171e4d16a5cdb736c6",
+        "rounds": 200000
+      },
+      "role": "admin",
+      "created": "2026-12-17T11:47:30+00:00",
+      "saved": []
+    },
+    {
+      "id": "cefb67a904e8",
+      "username": "suhrobjon",
+      "password": {
+        "salt": "475c4dd9dd322397bd38c0174bf9a7bd",
+        "hash": "12423b7fe6a3498dff90dc3612d31c20b5c0cd97039909f48f6354b8e5469aa1",
+        "rounds": 200000
+      },
+      "role": "user",
+      "created": "2026-12-17T11:47:47+00:00",
+      "saved": [
+        {
+          "id": "ce594695d564",
+          "title": "Xamsa",
+          "authors": [
+            "Alisher Navoiy"
+          ],
+          "genre": "Boshqa",
+          "description": "",
+          "cover": "",
+          "year": 2010,
+          "pages": 347,
+          "subjects": [],
+          "links": [
+            {
+              "name": "Open Library",
+              "url": "https://openlibrary.org/works/OL32065332W",
+              "kind": "info"
+            }
+          ],
+          "origin": "saved",
+          "added": "2026-12-17T11:47:59+00:00",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "id": "ae7b4380224f",
+      "username": "ozodbek",
+      "password": {
+        "salt": "0cada72e374ca81f3268a8773c143efc",
+        "hash": "53c15ce6c73e52dc93c27f629b023051b9880920929d87aae99e2d62965e745f",
+        "rounds": 200000
+      },
+      "role": "user",
+      "created": "2026-12-18T03:07:29+00:00",
+      "saved": []
+    },
+    {
+      "id": "3c02272e9e99",
+      "username": "Jurabek",
+      "password": {
+        "salt": "306f2193707abbf1b97d98f37a02230a",
+        "hash": "7ba2c9976b7e64da54c64a2912351431327e000815c6835cd5613bea69e727af",
+        "rounds": 200000
+      },
+      "role": "user",
+      "created": "2026-12-18T06:03:14+00:00",
+      "saved": []
+    }
+  ]
+}

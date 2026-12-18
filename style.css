@@ -1,0 +1,207 @@
+:root {
+  --ink: #1b2433;
+  --muted: #5d6878;
+  --paper: #edeff2;
+  --surface: #ffffff;
+  --line: #d9dee5;
+  --green: #173f35;
+  --green-2: #1f5f4a;
+  --brass: #b88a2e;
+  --danger: #a4332b;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--serif); margin: 0; }
+
+input, select, textarea, button { font: inherit; }
+
+input, select, textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 0;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green-2);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { background: var(--green); }
+button:disabled { opacity: .55; cursor: default; }
+button.ghost { background: transparent; border: 1px solid rgba(255,255,255,.45); }
+button.ghost:hover { background: rgba(255,255,255,.12); }
+button.ghost.dark { color: var(--ink); border-color: var(--line); }
+button.ghost.dark:hover { background: var(--paper); }
+button.danger { background: var(--danger); }
+
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+/* ---------- Sarlavha va qidiruv ---------- */
+.top { background: var(--green); color: #fff; padding: 20px 20px 24px; }
+.top-inner, .search, .container { max-width: 1040px; margin: 0 auto; }
+.top-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.brand h1 { font-size: 2.1rem; letter-spacing: .01em; }
+.brand p { margin: 2px 0 0; color: #bcd3c9; font-size: .95rem; }
+.search { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.search input { flex: 1 1 280px; font-size: 1.1rem; padding: 14px 16px; border: 0; }
+.search select { border: 0; }
+.search button { background: var(--brass); padding: 14px 26px; }
+.search button:hover { background: #9d7424; }
+
+/* ---------- Asosiy qism ---------- */
+.container { padding: 20px 16px 60px; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+.tabs button {
+  background: transparent; color: var(--muted); border-radius: 6px 6px 0 0;
+  border-bottom: 3px solid transparent; margin-bottom: -2px;
+}
+.tabs button:hover { background: rgba(0,0,0,.04); color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green-2); }
+.count { background: var(--line); color: var(--ink); border-radius: 10px; padding: 1px 8px; font-size: .8rem; margin-left: 4px; }
+
+.source-status { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-size: .85rem; }
+.chip { padding: 3px 10px; border-radius: 12px; background: #dfe8e4; color: var(--green); }
+.chip.fail { background: #f5dcd9; color: var(--danger); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 22px 16px; }
+
+.msg { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 28px 20px; text-align: center; color: var(--muted); }
+.msg strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 1.15rem; margin-bottom: 4px; }
+
+/* ---------- Kitob kartasi ---------- */
+.book { all: unset; display: block; cursor: pointer; border-radius: 6px; }
+.book:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+
+.cover {
+  position: relative; aspect-ratio: 2 / 3; border-radius: 3px 6px 6px 3px; overflow: hidden;
+  background: var(--spine, #6b7a8c);
+  box-shadow: inset 6px 0 0 rgba(0,0,0,.18), 0 2px 8px rgba(20,30,45,.22);
+  transition: transform .15s ease;
+}
+.book:hover .cover { transform: translateY(-3px); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .ph {
+  position: absolute; inset: 0; padding: 16px 12px 12px 18px; color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: var(--serif); font-size: .95rem; line-height: 1.25;
+}
+.cover .ph small { font-family: var(--sans); opacity: .8; font-size: .75rem; }
+.ribbon {
+  position: absolute; top: 8px; right: 0; background: var(--brass); color: #fff;
+  padding: 2px 8px 2px 10px; font-size: .72rem; font-weight: 700; border-radius: 3px 0 0 3px;
+}
+.book h3 {
+  font-size: 1rem; margin: 10px 0 2px; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.book .by { font-size: .85rem; color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.book .src { font-size: .75rem; color: var(--green-2); display: block; margin-top: 2px; }
+
+/* yuklanish skeleton */
+.skel .cover { background: #dde1e7; box-shadow: none; animation: pulse 1.2s ease-in-out infinite; }
+.skel .line { height: 12px; margin-top: 10px; border-radius: 4px; background: #dde1e7; }
+.skel .line.s { width: 60%; }
+@keyframes pulse { 50% { opacity: .55; } }
+
+.more { text-align: center; margin-top: 28px; }
+
+/* ---------- Kutubxona ---------- */
+.lib-tools { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.lib-tools input { flex: 1 1 220px; }
+
+.admin-panel { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: 8px; padding: 16px; margin-bottom: 22px; }
+.admin-panel h2 { font-size: 1.15rem; margin-bottom: 12px; }
+.admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.admin-fields textarea { grid-column: 1 / -1; resize: vertical; }
+
+/* ---------- Dialog ---------- */
+dialog {
+  border: 0; border-radius: 10px; padding: 0; width: min(760px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px); color: var(--ink); background: var(--surface);
+  box-shadow: 0 20px 60px rgba(10,20,30,.4);
+}
+dialog::backdrop { background: rgba(15, 25, 35, .55); }
+dialog.small { width: min(380px, calc(100vw - 24px)); padding: 22px; }
+dialog.small h2 { margin-bottom: 14px; }
+dialog.small label { display: block; font-size: .9rem; margin-bottom: 4px; }
+dialog.small input { width: 100%; }
+dialog .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.form-error { color: var(--danger); font-size: .9rem; min-height: 1.3em; margin: 8px 0 0; }
+
+.detail { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px; }
+.detail .cover { width: 100%; }
+.detail h2 { font-size: 1.6rem; line-height: 1.2; }
+.detail .authors { color: var(--muted); margin: 4px 0 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.fact { background: var(--paper); border-radius: 12px; padding: 2px 10px; font-size: .82rem; }
+.detail p.desc { margin: 0 0 14px; max-width: 62ch; white-space: pre-line; }
+.detail .none { color: var(--muted); font-style: italic; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.links a { padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .9rem; border: 1px solid var(--green-2); color: var(--green-2); }
+.links a.read { background: var(--green-2); color: #fff; }
+.links a:hover { background: var(--green); color: #fff; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.close { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.9); color: var(--ink); width: 36px; height: 36px; padding: 0; font-size: 1.3rem; line-height: 1; border: 1px solid var(--line); }
+.close:hover { background: var(--paper); }
+
+.comments { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 16px; }
+.comments h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.comment { background: var(--paper); border-radius: 6px; padding: 8px 12px; margin-top: 8px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.comment time { display: block; font-size: .75rem; color: var(--muted); }
+.comment button { padding: 2px 8px; font-size: .8rem; }
+.comment-form { display: flex; gap: 8px; margin-top: 12px; }
+.comment-form input { flex: 1; }
+
+@media (max-width: 600px) {
+  .detail { grid-template-columns: 1fr; padding: 16px; }
+  .detail .cover { max-width: 160px; }
+  .brand h1 { font-size: 1.6rem; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+
+/* ---------- Xabarnomalar ---------- */
+.toasts { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; z-index: 50; }
+.toast { background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.toast.error { background: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+button.chip { border: 0; cursor: pointer; font-weight: 500; }
+button.chip:hover { background: #cddbd5; color: var(--green); }
+.suggest { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+
+/* ---------- Foydalanuvchi paneli ---------- */
+.auth-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.who { font-weight: 600; margin-right: 4px; }
+.who small { background: var(--brass); color: #fff; border-radius: 10px; padding: 1px 8px; margin-left: 6px; font-size: .75rem; }
+button.solid { background: var(--brass); }
+button.solid:hover { background: #9d7424; }
+dialog.small input + label, dialog.small label + input + label { margin-top: 10px; }
+dialog.small label { margin-top: 10px; }
+dialog.small label:first-of-type { margin-top: 0; }
+button.link { background: none; color: var(--green-2); padding: 0; text-decoration: underline; font-weight: 600; }
+button.link:hover { background: none; color: var(--green); }
+.switch { margin: 14px 0 0; font-size: .9rem; color: var(--muted); text-align: center; }
+.msg .suggest button.solid, .msg .suggest button { margin: 0; }

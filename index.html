@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunyo kutubxonasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <h1>Dunyo kutubxonasi</h1>
+        <p>Open Library, Google Books va Project Gutenberg bo'yicha bitta qidiruv</p>
+      </div>
+      <div id="authBox" class="auth-box"></div>
+    </div>
+
+    <form id="searchForm" class="search" role="search">
+      <input id="searchInput" type="search" autocomplete="off"
+             placeholder="Kitob nomi, muallif yoki mavzu..." aria-label="Qidiruv" />
+      <select id="langSelect" aria-label="Til">
+        <option value="">Barcha tillar</option>
+        <option value="uz">O'zbekcha</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="tr">Türkçe</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+      </select>
+      <button type="submit" id="searchBtn">Qidirish</button>
+    </form>
+  </header>
+
+  <main class="container">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabOnline" aria-selected="true">Internetdan qidirish</button>
+      <button type="button" role="tab" id="tabCatalog" aria-selected="false">
+        Katalog <span id="catCount" class="count">0</span>
+      </button>
+      <button type="button" role="tab" id="tabMine" aria-selected="false">
+        Mening kitoblarim <span id="mineCount" class="count">0</span>
+      </button>
+    </div>
+
+    <section id="onlineView">
+      <div id="sourceStatus" class="source-status" aria-live="polite"></div>
+      <div id="onlineGrid" class="grid"></div>
+      <div class="more"><button id="moreBtn" type="button" hidden>Yana ko'rsatish</button></div>
+    </section>
+
+    <section id="catalogView" hidden>
+      <div class="lib-tools">
+        <input id="catSearch" type="search" placeholder="Katalogdan qidirish..." aria-label="Katalogdan qidirish" />
+        <select id="catGenre" class="genre-filter" aria-label="Janr"></select>
+      </div>
+
+      <form id="adminPanel" class="admin-panel" hidden>
+        <h2>Katalogga kitob qo'shish</h2>
+        <div class="admin-fields">
+          <input id="newTitle" required maxlength="300" placeholder="Kitob nomi" />
+          <input id="newAuthor" required maxlength="200" placeholder="Muallif (vergul bilan ajrating)" />
+          <select id="newGenre" aria-label="Janr"></select>
+          <input id="newYear" type="number" min="0" max="2100" placeholder="Yili" />
+          <input id="newCover" type="url" placeholder="Muqova rasmi havolasi (ixtiyoriy)" />
+          <textarea id="newDesc" rows="2" maxlength="3000" placeholder="Qisqacha tavsif"></textarea>
+          <button type="submit">Kitobni qo'shish</button>
+        </div>
+      </form>
+
+      <div id="catGrid" class="grid"></div>
+    </section>
+
+    <section id="mineView" hidden>
+      <div class="lib-tools" id="mineTools">
+        <input id="mineSearch" type="search" placeholder="Mening kitoblarimdan qidirish..." aria-label="Mening kitoblarimdan qidirish" />
+        <select id="mineGenre" class="genre-filter" aria-label="Janr"></select>
+      </div>
+      <div id="mineGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="bookDialog" aria-labelledby="dlgTitle"></dialog>
+
+  <dialog id="authDialog" class="small" aria-labelledby="authTitle">
+    <form id="authForm" novalidate>
+      <h2 id="authTitle">Kirish</h2>
+      <label for="authUser">Foydalanuvchi nomi</label>
+      <input id="authUser" autocomplete="username" required maxlength="30" />
+      <label for="authPass">Parol</label>
+      <input id="authPass" type="password" autocomplete="current-password" required />
+      <div id="authPass2Wrap" hidden>
+        <label for="authPass2">Parolni takrorlang</label>
+        <input id="authPass2" type="password" autocomplete="new-password" />
+      </div>
+      <p id="authError" class="form-error" role="alert"></p>
+      <div class="row">
+        <button type="button" id="authCancel" class="ghost dark">Bekor qilish</button>
+        <button type="submit" id="authSubmit">Kirish</button>
+      </div>
+      <p class="switch"><span id="authSwitchText"></span> <button type="button" id="authSwitch" class="link"></button></p>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

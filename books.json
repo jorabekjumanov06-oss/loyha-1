@@ -1,0 +1,55 @@
+{
+  "books": [
+    {
+      "id": "28535ff8621e",
+      "title": "Algoritmlar va ma'lumotlar tuzilmalari",
+      "authors": [
+        "T. Cormen va hammualliflar"
+      ],
+      "genre": "Dasturlash",
+      "description": "Daraxtlar, graflar, saralash va qidiruv algoritmlarining asosiy tamoyillari.",
+      "cover": "",
+      "year": null,
+      "pages": null,
+      "subjects": [],
+      "links": [],
+      "origin": "admin",
+      "added": "2026-12-17T11:47:30+00:00",
+      "comments": []
+    },
+    {
+      "id": "e88044a01215",
+      "title": "Tarmoq va kiberxavfsizlik asoslari",
+      "authors": [
+        "W. Stallings"
+      ],
+      "genre": "Kiberxavfsizlik",
+      "description": "Tarmoq protokollari, shifrlash va tizim xavfsizligini ta'minlash usullari.",
+      "cover": "",
+      "year": null,
+      "pages": null,
+      "subjects": [],
+      "links": [],
+      "origin": "admin",
+      "added": "2026-12-17T11:47:30+00:00",
+      "comments": []
+    },
+    {
+      "id": "2d4dd63bf126",
+      "title": "Sun'iy intellekt etikasi",
+      "authors": [
+        "Ilmiy to'plam"
+      ],
+      "genre": "Falsafa",
+      "description": "Avtonom tizimlar, javobgarlik va zamonaviy texnologiyalarning falsafiy jihatlari.",
+      "cover": "",
+      "year": null,
+      "pages": null,
+      "subjects": [],
+      "links": [],
+      "origin": "admin",
+      "added": "2026-12-17T11:47:30+00:00",
+      "comments": []
+    }
+  ]
+}
